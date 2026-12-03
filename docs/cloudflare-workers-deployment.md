@@ -9,7 +9,8 @@ The deployment log that scans the repository as a Pages asset directory is comin
 Use these build settings:
 
 - Build command: `npm run cf:build`
-- Deploy command: `npx wrangler deploy`
+- Production deploy command: `npx wrangler deploy`
+- Preview-only command (if intentionally using a preview environment): `npx wrangler preview`
 - Build environment: Node.js 22
 - Root directory: repository root
 - Wrangler configuration: `wrangler.jsonc`
@@ -20,7 +21,7 @@ Do **not** set `.next` or the repository root as a Pages output directory. Do no
 
 ## Expected Worker configuration
 
-`wrangler.jsonc` names the existing production Worker `kane-sa`, with entry point `.open-next/worker.js` and static assets in `.open-next/assets`.
+`wrangler.jsonc` names the existing production Worker `kane-sa`, with entry point `.open-next/worker.js` and static assets in `.open-next/assets`. It also includes an empty `previews` configuration so an explicitly selected `wrangler preview` command can run. **A preview deployment is not a Production deployment.** To update Production, Cloudflare's Deploy command must be `npx wrangler deploy`.
 
 ## Safety
 
