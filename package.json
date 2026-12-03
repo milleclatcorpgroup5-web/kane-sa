@@ -18,7 +18,8 @@
     "verify": "npm run typecheck && npm run lint && npm test && npm run build",
     "test": "vitest run",
     "e2e": "playwright test",
-    "cf:build": "opennextjs-cloudflare build"
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:build:deploy": "opennextjs-cloudflare build && wrangler deploy"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
